@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daftar Wawancara</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root { font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+
+    .section-interview { padding: 24px; background: #f6f7fb; min-height: 100vh; }
+
+    .interview-container {
+        background: #fff;
+        border-radius: 18px;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 40px 32px 32px 32px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+    }
+
+    .interview-title {
+        font-size: 2rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 8px;
+    }
+
+    .interview-table-wrapper {
+        margin-top: 24px;
+    }
+
+    .interview-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 1rem;
+        background: #fff;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+    }
+
+    .interview-table thead tr {
+        background: #f5a25d;
+        color: black;
+        font-weight: 700;
+    }
+
+    .interview-table th,
+    .interview-table td {
+        padding: 12px 10px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+        font-weight: 700;
+    }
+
+    .interview-table th:first-child,
+    .interview-table td:first-child {
+        border-radius: 8px 0 0 0;
+    }
+
+    .interview-table th:last-child,
+    .interview-table td:last-child {
+        border-radius: 0 8px 0 0;
+    }
+
+    .interview-table tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    .interview-table input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: #00bcd4;
+    }
+
+    .btn-add-interview {
+        margin-top: 22px;
+        padding: 12px 28px;
+        background: #19b108ff;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        transition: background 0.2s;
+        cursor: pointer;
+    }
+
+    .interview-actions {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .interview-actions .btn {
+        padding: 7px 13px;
+        font-size: 1.2rem;
+        border-radius: 6px;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+    }
+
+    .btn-edit {
+        background: #f5a25d;
+        color: #fff;
+    }
+
+    .btn-edit:hover {
+        background: #ffb870;
+    }
+
+    .btn-delete {
+        background: #ff5252;
+        color: #fff;
+    }
+
+    .btn-delete:hover {
+        background: #ff7979;
+    }
+
+    .btn-email {
+        background: #2196f3;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 7px 12px;
+        font-size: 1.2rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .btn-email:hover {
+        background: #1976d2;
+    }
+
+    .btn-email i { pointer-events: none; }
+
+    .btn-check { background: #6fdc8c; color: #fff; }
+    .btn-check:hover { background: #4caf50; }
+
+    .search-bar {
+        display: flex;
+        flex-direction: column;
+        margin-bottom: 18px;
+        align-items: center;
+    }
+
+    .search-bar label {
+        font-size: 1rem;
+        color: #444;
+        align-items: left;
+        margin-bottom: 5px;
+    }
+
+    .search-bar input {
+        border: 2px solid #fd9027;
+        border-radius: 16px;
+        padding: 6px 18px;
+        font-size: 1rem;
+        outline: none;
+        width: 220px;
+    }
+
+    .no-data-row td {
+        color: #888;
+        font-size: 1.15rem;
+        font-weight: 600;
+        background: #fffbe7;
+        text-align: center;
+        padding: 32px 0;
+    }
+
+    .modal-slide {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease;
+        z-index: 1050;
+    }
+
+    .modal-slide.show { opacity: 1; pointer-events: auto; }
+
+    .modal-content-slide {
+        background: #fff;
+        border-radius: 18px;
+        width: 100%;
+        max-width: 650px;
+        max-height: 90vh;
+        overflow-y: auto;
+        padding: 38px 34px 32px 34px;
+        box-shadow: 0 6px 24px rgba(0, 0, 0, 0.07);
+        position: relative;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .btn-close-modal {
+        position: absolute;
+        top: 12px;
+        right: 20px;
+        background: transparent;
+        border: none;
+        font-size: 1.5rem;
+        cursor: pointer;
+        color: #888;
+        transition: color 0.2s ease;
+    }
+
+    .btn-close-modal:hover { color: #000; }
+
+    .edit-interview-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 26px;
+        letter-spacing: 0.5px;
+    }
+
+    .form-label { font-weight: 600; margin-bottom: 6px; color: #222; font-size: 1rem; }
+    .form-group { margin-bottom: 20px; }
+
+    .form-control, .form-select {
+        border-radius: 7px;
+        padding: 10px 12px;
+        border: 1px solid #ddd;
+        font-size: 1rem;
+        background: #fafbfc;
+        color: #222;
+        transition: border 0.2s;
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: #f5a25d;
+        box-shadow: 0 0 0 2px #fff3e0;
+        outline: none;
+    }
+
+    .btn-submit {
+        background: #f5a25d;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 10px 28px;
+        width: 100%;
+        transition: background 0.2s;
+        margin-top: 8px;
+        cursor: pointer;
+    }
+
+    .btn-submit:hover { background: #ffb870; }
+  </style>
+</head>
+<body>
+  <div class="section-interview">
+    <div class="interview-container">
+      <div class="interview-title">Daftar Wawancara</div>
+      <p style="margin-top: 10px; text-align: center;">Semua jadwal wawancara berlangsung</p>
+
+      <div class="interview-table-wrapper">
+        <div class="search-bar">
+          <label for="search_id">Cari</label>
+          <input type="text" id="search_id" placeholder="Cari" onkeyup="filterTable()" />
+        </div>
+
+        <button style="margin-bottom: 20px;" class="btn-add-interview" id="btnAddInterview">ADD INTERVIEW LIST</button>
+
+        <table class="interview-table" id="interviewTable">
+          <thead>
+            <tr>
+              <th><input type="checkbox" onclick="toggleAll(this)" /></th>
+              <th>ID</th>
+              <th>User</th>
+              <th>Pelamar</th>
+              <th>Jadwal</th>
+              <th>Mode</th>
+              <th>Lokasi</th>
+              <th>Link</th>
+              <th>Proses</th>
+              <th>Status</th>
+              <th>Email</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><input type="checkbox" name="select_interview[]" value="3108-00001" /></td>
+              <td>3108-00001</td>
+              <td>kevin</td>
+              <td>Keyla</td>
+              <td>01/02/2025 - 13:00</td>
+              <td>Onsite</td>
+              <td>HQ Jakarta</td>
+              <td>-</td>
+              <td>Tes</td>
+              <td>Prioritas</td>
+              <td>
+                <button class="btn btn-email" title="Kirim Email"><i class="fas fa-envelope"></i></button>
+              </td>
+              <td>
+                <div class="interview-actions">
+                  <button class="btn btn-edit" type="button" onclick="openEditModal('3108-00001')"><i class="fas fa-pencil-alt"></i></button>
+                  <button class="btn btn-delete" type="button" onclick="handleDelete(this)"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" name="select_interview[]" value="3108-00002" /></td>
+              <td>3108-00002</td>
+              <td>maria</td>
+              <td>Marin</td>
+              <td>01/02/2025 - 13:00</td>
+              <td>Online</td>
+              <td>-</td>
+              <td><a href="https://meet.example/abc" target="_blank" rel="noopener noreferrer">https://meet.example/abc</a></td>
+              <td>Terjadwal</td>
+              <td>Umum</td>
+              <td>
+                <button class="btn btn-check" title="Email Terkirim"><i class="fas fa-check"></i></button>
+              </td>
+              <td>
+                <div class="interview-actions">
+                  <button class="btn btn-edit" type="button" onclick="openEditModal('3108-00002')"><i class="fas fa-pencil-alt"></i></button>
+                  <button class="btn btn-delete" type="button" onclick="handleDelete(this)"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td><input type="checkbox" name="select_interview[]" value="3108-00003" /></td>
+              <td>3108-00003</td>
+              <td>giandra</td>
+              <td>Reysya</td>
+              <td>01/02/2025 - 13:00</td>
+              <td>Onsite</td>
+              <td>Bandung Office</td>
+              <td>-</td>
+              <td>Tes</td>
+              <td>Prioritas</td>
+              <td>
+                <button class="btn btn-email" title="Kirim Email"><i class="fas fa-envelope"></i></button>
+              </td>
+              <td>
+                <div class="interview-actions">
+                  <button class="btn btn-edit" type="button" onclick="openEditModal('3108-00003')"><i class="fas fa-pencil-alt"></i></button>
+                  <button class="btn btn-delete" type="button" onclick="handleDelete(this)"><i class="bi bi-trash"></i></button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-slide" id="modalAddInterview" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalAddTitle">
+    <div class="modal-content-slide">
+      <button type="button" class="btn-close-modal" id="btnCloseAddModal" aria-label="Tutup">✕</button>
+      <div class="edit-interview-title" id="modalAddTitle">Tambah Jadwal Interview</div>
+      <form id="formAddInterview" method="POST" action="#">
+        <div class="form-group">
+          <label class="form-label" for="pelamar_id_add">PELAMAR ID</label>
+          <select style="margin-top: 7px;" class="form-select" id="pelamar_id_add" name="pelamar_id" required>
+            <option value="">Pilih Pelamar ID</option>
+            <option value="3108-00001">3108-00001 - kevin (Keyla)</option>
+            <option value="3108-00002">3108-00002 - maria (Marin)</option>
+            <option value="3108-00003">3108-00003 - giandra (Reysya)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="user_id_add">USER ID</label>
+          <select style="margin-top: 7px;" class="form-select" id="user_id_add" name="user_id" required>
+            <option value="">Pilih User ID</option>
+            <option value="kevin">kevin</option>
+            <option value="maria">maria</option>
+            <option value="giandra">giandra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="jadwal_interview_add">Jadwal Interview</label>
+          <input style="margin-top: 7px;" type="datetime-local" class="form-control" id="jadwal_interview_add" name="jadwal_interview" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tipe_interview_add">Mode</label>
+          <select style="margin-top: 7px;" class="form-select" id="tipe_interview_add" name="tipe_interview" onchange="toggleExtraFieldsAdd()" required>
+            <option value="">Pilih Mode</option>
+            <option value="offline">Onsite</option>
+            <option value="online">Online</option>
+          </select>
+        </div>
+        <div class="form-group" id="lokasi_wrapper_add" style="display:none;">
+          <label class="form-label" for="lokasi_interview_add">Lokasi Interview</label>
+          <input style="margin-top: 7px;" type="text" class="form-control" id="lokasi_interview_add" name="lokasi_interview" />
+        </div>
+        <div class="form-group" id="link_wrapper_add" style="display:none;">
+          <label class="form-label" for="link_interview_add">Link Interview</label>
+          <input style="margin-top: 7px;" type="url" class="form-control" id="link_interview_add" name="link_interview" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="batch_add">Batch</label>
+          <input style="margin-top: 7px;" type="text" class="form-control" id="batch_add" name="batch" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="status_add">Status</label>
+          <select style="margin-top: 7px;" class="form-select" id="status_add" name="status" required>
+            <option value="priority">Prioritas</option>
+            <option value="general">Umum</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">SIMPAN</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal-slide" id="modalEditInterview" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="modalEditTitle">
+    <div class="modal-content-slide">
+      <button type="button" class="btn-close-modal" id="btnCloseEditModal" aria-label="Tutup">✕</button>
+      <div class="edit-interview-title" id="modalEditTitle">Edit Jadwal Interview</div>
+      <form id="formEditInterview" method="POST" action="#">
+        <input type="hidden" name="interview_id" id="interview_id" />
+        <div class="form-group">
+          <label class="form-label" for="pelamar_id">ADMIN ID</label>
+          <select class="form-select" name="pelamar_id" id="pelamar_id" required>
+            <option value="3108-00001">3108-00001 - kevin (Keyla)</option>
+            <option value="3108-00002">3108-00002 - maria (Marin)</option>
+            <option value="3108-00003">3108-00003 - giandra (Reysya)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="user_id">User ID</label>
+          <select class="form-select" name="user_id" id="user_id" required>
+            <option value="kevin">kevin</option>
+            <option value="maria">maria</option>
+            <option value="giandra">giandra</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="jadwal_interview">Jadwal Interview</label>
+          <input type="datetime-local" class="form-control" name="jadwal_interview" id="jadwal_interview" required />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="tipe_interview">Mode</label>
+          <select class="form-select" name="tipe_interview" id="tipe_interview" onchange="toggleExtraFieldsEdit()" required>
+            <option value="">Pilih Mode</option>
+            <option value="offline">Onsite</option>
+            <option value="online">Online</option>
+          </select>
+        </div>
+        <div class="form-group" id="lokasi_wrapper" style="display:none;">
+          <label class="form-label" for="lokasi_interview">Lokasi Interview</label>
+          <input type="text" class="form-control" name="lokasi_interview" id="lokasi_interview" />
+        </div>
+        <div class="form-group" id="link_wrapper" style="display:none;">
+          <label class="form-label" for="link_interview">Link Interview</label>
+          <input type="url" class="form-control" name="link_interview" id="link_interview" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="batch">Batch</label>
+          <input type="text" class="form-control" name="batch" id="batch" />
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="status">Status</label>
+          <select class="form-select" name="status" id="status" required>
+            <option value="priority">Prioritas</option>
+            <option value="general">Umum</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-submit">UPDATE</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // Simple helpers for alerts and confirms used in original snippet
+    function showConfirm(message, cb) { cb(window.confirm(message)); }
+    function showAlert(message) { window.alert(message); }
+
+    const modalAdd = document.getElementById('modalAddInterview');
+    const btnOpenAdd = document.getElementById('btnAddInterview');
+    const btnCloseAdd = document.getElementById('btnCloseAddModal');
+    const modalEdit = document.getElementById('modalEditInterview');
+    const btnCloseEdit = document.getElementById('btnCloseEditModal');
+
+    const interviews = {
+      '3108-00001': { id: '3108-00001', pelamar_id: '3108-00001', user_id: 'kevin', jadwal_interview: '2025-02-01T13:00', tipe_interview: 'offline', lokasi_interview: 'HQ Jakarta', link_interview: '', batch: 'Tes', status: 'priority' },
+      '3108-00002': { id: '3108-00002', pelamar_id: '3108-00002', user_id: 'maria', jadwal_interview: '2025-02-01T13:00', tipe_interview: 'online', lokasi_interview: '', link_interview: 'https://meet.example/abc', batch: 'Terjadwal', status: 'general' },
+      '3108-00003': { id: '3108-00003', pelamar_id: '3108-00003', user_id: 'giandra', jadwal_interview: '2025-02-01T13:00', tipe_interview: 'offline', lokasi_interview: 'Bandung Office', link_interview: '', batch: 'Tes', status: 'priority' },
+    };
+
+    btnOpenAdd.addEventListener('click', () => {
+        modalAdd.classList.add('show');
+        document.body.style.overflow = 'hidden';
+    });
+    btnCloseAdd.addEventListener('click', () => {
+        modalAdd.classList.remove('show');
+        document.body.style.overflow = '';
+        document.getElementById('formAddInterview').reset();
+        toggleExtraFieldsAdd();
+    });
+    btnCloseEdit.addEventListener('click', () => {
+        modalEdit.classList.remove('show');
+        document.body.style.overflow = '';
+    });
+    window.addEventListener('click', e => {
+        if (e.target === modalAdd) {
+            modalAdd.classList.remove('show');
+            document.body.style.overflow = '';
+            document.getElementById('formAddInterview').reset();
+            toggleExtraFieldsAdd();
+        }
+        if (e.target === modalEdit) {
+            modalEdit.classList.remove('show');
+            document.body.style.overflow = '';
+        }
+    });
+
+    function openEditModal(id) {
+        const data = interviews[id];
+        if (!data) return;
+        modalEdit.classList.add('show');
+        document.body.style.overflow = 'hidden';
+        document.getElementById('interview_id').value = data.id;
+        document.getElementById('pelamar_id').value = data.pelamar_id;
+        document.getElementById('user_id').value = data.user_id;
+        document.getElementById('jadwal_interview').value = data.jadwal_interview ? data.jadwal_interview.substring(0, 16) : '';
+        document.getElementById('tipe_interview').value = data.tipe_interview;
+        document.getElementById('batch').value = data.batch || '';
+        document.getElementById('status').value = data.status;
+        document.getElementById('lokasi_interview').value = data.lokasi_interview || '';
+        document.getElementById('link_interview').value = data.link_interview || '';
+        toggleExtraFieldsEdit();
+        document.getElementById('formEditInterview').action = '#';
+    }
+
+    function toggleExtraFieldsAdd() {
+        const tipe = document.getElementById('tipe_interview_add').value;
+        document.getElementById('lokasi_wrapper_add').style.display = tipe === 'offline' ? 'block' : 'none';
+        document.getElementById('link_wrapper_add').style.display = tipe === 'online' ? 'block' : 'none';
+    }
+
+    function toggleExtraFieldsEdit() {
+        const tipe = document.getElementById('tipe_interview').value;
+        document.getElementById('lokasi_wrapper').style.display = tipe === 'offline' ? 'block' : 'none';
+        document.getElementById('link_wrapper').style.display = tipe === 'online' ? 'block' : 'none';
+    }
+
+    function filterTable() {
+        const input = document.getElementById('search_id').value.trim().toLowerCase();
+        const table = document.getElementById('interviewTable');
+        const tr = table.getElementsByTagName('tr');
+        if (input === '') {
+            for (let i = 1; i < tr.length; i++) tr[i].style.display = '';
+            return;
+        }
+        const isNumericSearch = !isNaN(input);
+        for (let i = 1; i < tr.length; i++) {
+            const tds = tr[i].getElementsByTagName('td');
+            let showRow = false;
+            if (tds.length > 9) {
+                const idText = tds[1].textContent.trim().toLowerCase();
+                if (isNumericSearch) {
+                    if (idText === input) showRow = true;
+                } else {
+                    for (let j = 0; j < tds.length; j++) {
+                        if (j === 1) continue; // skip exact ID col in text search
+                        let cellText = tds[j].textContent.trim().toLowerCase();
+                        if (j === 4) {
+                            let dateOnly = cellText.split(' ')[0];
+                            if (dateOnly.includes(input)) { showRow = true; break; }
+                        } else if (j === 8) {
+                            if (cellText.includes(input)) { showRow = true; break; }
+                        } else {
+                            if (cellText.includes(input)) { showRow = true; break; }
+                        }
+                    }
+                }
+            }
+            tr[i].style.display = showRow ? '' : 'none';
+        }
+    }
+
+    function toggleAll(source) {
+        const checkboxes = document.getElementsByName('select_interview[]');
+        if (source.checked) {
+            showConfirm('Apakah Anda yakin ingin memilih semua data?', function(confirmed) {
+                if (confirmed) {
+                    for (let i = 0; i < checkboxes.length; i++) checkboxes[i].checked = true;
+                } else {
+                    source.checked = false;
+                    for (let i = 0; i < checkboxes.length; i++) checkboxes[i].checked = false;
+                }
+            });
+        } else {
+            for (let i = 0; i < checkboxes.length; i++) checkboxes[i].checked = false;
+        }
+    }
+
+    function handleDelete(button) {
+        const row = button.closest('tr');
+        showConfirm('Hapus baris ini?', function(confirmed) {
+            if (!confirmed) return;
+            row.style.transition = 'opacity 0.3s';
+            row.style.opacity = '0';
+            setTimeout(() => row.remove(), 300);
+        });
+    }
+  </script>
+</body>
+</html>
